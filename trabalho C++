@@ -1,0 +1,70 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+float calcularMedia(float n1, float n2, float n3) {
+    return (n1 + n2 + n3) / 3.0;
+}
+
+int main() {
+    int qtd;
+    string nomes[5];
+    float notas[5][3];
+    float medias[5];
+
+    cout << "Quantos alunos deseja cadastrar? (1 a 5): ";
+    cin >> qtd;
+
+    if (qtd < 1 || qtd > 5) {
+        cout << "Numero invalido!" << endl;
+        return 1;
+    }
+
+    // Entrada de dados
+    for (int i = 0; i < qtd; i++) {
+        cout << "\nDigite o nome do aluno " << i + 1 << ": ";
+        cin >> nomes[i];
+        cout << "Digite as 3 notas de " << nomes[i] << ": ";
+        cin >> notas[i][0] >> notas[i][1] >> notas[i][2];
+        medias[i] = calcularMedia(notas[i][0], notas[i][1], notas[i][2]);
+    }
+
+    // Exibir tabela
+    cout << "\n";
+    cout << left << setw(15) << "ALUNO"
+         << setw(6)  << "N1"
+         << setw(6)  << "N2"
+         << setw(6)  << "N3"
+         << setw(8)  << "MEDIA"
+         << "SITUACAO" << endl;
+    cout << "------------------------------------------------------" << endl;
+
+    for (int i = 0; i < qtd; i++) {
+        string situacao;
+        if (medias[i] >= 7.0)
+            situacao = "Aprovado";
+        else
+            situacao = "Reprovado";
+
+        cout << left  << setw(15) << nomes[i]
+             << fixed << setprecision(1)
+             << setw(6) << notas[i][0]
+             << setw(6) << notas[i][1]
+             << setw(6) << notas[i][2]
+             << setw(8) << medias[i]
+             << situacao << endl;
+    }
+
+    // Aluno com maior média
+    int melhor = 0;
+    for (int i = 1; i < qtd; i++) {
+        if (medias[i] > medias[melhor])
+            melhor = i;
+    }
+
+    cout << "\nAluno com maior media: " << nomes[melhor]
+         << " (" << fixed << setprecision(1) << medias[melhor] << ")" << endl;
+
+    return 0;
+}
